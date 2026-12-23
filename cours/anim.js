@@ -115,7 +115,7 @@ function lecteur(src, legende, {auto = true} = {}){
   const jouer = oui => {
     clearInterval(minuterie);
     fig.classList.toggle('an-pause', !oui);
-    stop.textContent = oui ? '⏸' : '⏵'; stop.setAttribute('aria-label', oui ? 'Mettre en pause' : "Lancer l'animation");
+    stop.textContent = oui ? 'Pause' : 'Lire'; stop.setAttribute('aria-label', oui ? 'Mettre en pause' : "Lancer l'animation");
     if(oui && boucle) minuterie = setInterval(() => {
       if(fig.isConnected) montre = true; else if(montre) return clearInterval(minuterie);
       vers((k + 1) % a.n);
