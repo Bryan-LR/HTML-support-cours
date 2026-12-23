@@ -45,6 +45,24 @@ dialog{border:1px solid var(--rule);border-radius:10px;padding:20px;width:min(44
 dialog h2{margin:0 0 10px;font-size:17px}
 dialog label{margin-top:8px}
 dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+#dAnim{width:min(1180px,98vw);max-width:none;height:min(760px,96vh);max-height:none;padding:0}
+#dAnim[open]{display:flex;flex-direction:column}
+.an-haut,.an-etapes,.an-bas{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.an-etapes{border-top:1px solid var(--rule)}
+.an-bas{border:0;justify-content:flex-end}
+.an-bas input{flex:1;width:auto}
+.an-corps{flex:1;min-height:0;display:flex}
+.an-zone{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;background:var(--sheet);padding:10px;overflow:auto}
+.an-zone>svg{max-height:100%;background:#fff;border:1px solid var(--rule);touch-action:none;user-select:none}
+.an-zone figure{width:100%;margin:0}
+.an-zone figure .pas-nav,.an-zone .an-papier{display:none}
+.an-zone .an-el{cursor:move;transition:opacity .6s}
+.an-zone .an-el *{transition:fill .6s,stroke .6s}
+.an-cadre{fill:none;stroke:#d0342c;stroke-dasharray:6 4;pointer-events:none}
+.an-poignee{fill:#fff;stroke:#d0342c;stroke-width:3;cursor:crosshair}
+.an-props{width:210px;flex:none;border-left:1px solid var(--rule);padding:10px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.an-props input[type=color]{height:34px;padding:2px}
+.an-props input[type=checkbox]{width:auto;margin-right:6px}
 @media (max-width:1000px){body{height:auto}main{display:block}section{border-bottom:1px solid var(--rule)}#texte{min-height:50vh}iframe{height:70vh}}
 </style>
 </head>
@@ -91,8 +109,38 @@ dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   <div class="pied"><button value="non" formnovalidate>Annuler</button><button value="ok" class="p">Valider</button></div>
 </form></dialog>
 
+<dialog id="dAnim" aria-label="Éditeur d'animation">
+  <div class="an-haut">
+    <b>Animation</b>
+    <button type="button" data-ajout="rect">+ Boîte</button><button type="button" data-ajout="ellipse">+ Rond</button>
+    <button type="button" data-ajout="fleche">+ Flèche</button><button type="button" data-ajout="texte">+ Texte</button>
+    <button type="button" data-ajout="image">+ Image</button><button type="button" data-a="annuler">↶ Annuler</button>
+    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden>
+  </div>
+  <div class="an-corps">
+    <div class="an-zone" tabindex="0" aria-label="Dessin : flèches pour déplacer, Suppr pour retirer"></div>
+    <div class="an-props">
+      <label>Texte<textarea name="txt" rows="3"></textarea></label>
+      <label>Couleur<input name="c" type="color"></label>
+      <label>Taille du texte<input name="fs" type="number" min="8" max="96"></label>
+      <label><input name="v" type="checkbox">Visible à cette étape</label>
+      <button type="button" data-a="dupliquer">Dupliquer</button>
+      <button type="button" data-a="devant">Mettre devant</button>
+      <button type="button" data-a="derriere">Mettre derrière</button>
+      <button type="button" data-a="supprimer">Supprimer</button>
+    </div>
+  </div>
+  <div class="an-etapes" aria-label="Étapes"></div>
+  <div class="an-bas">
+    <input name="legende" placeholder="Légende de l'animation" aria-label="Légende">
+    <button type="button" data-a="fermer">Annuler</button><button type="button" data-a="ok" class="p">Insérer dans le chapitre</button>
+  </div>
+</dialog>
+
 <script src="atelier-export.js"></script>
 <script src="atelier-images.js"></script>
+<script src="anim.js"></script>
+<script src="anim-editeur.js"></script>
 <script src="atelier.js"></script>
 </body>
 </html>

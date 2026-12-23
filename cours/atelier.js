@@ -15,6 +15,8 @@ const BLOCS = [
   ['Tableau', '| Colonne | Colonne |\n|---|---|\n| valeur | valeur |'],
   ['Image', null],
   ['Étapes', ':::etapes\nPremière étape.\n===\nDeuxième étape.\n===\nTroisième étape.\n:::'],
+  ['Animation', 'anim'],
+  ['Modifier l\'animation', 'modif'],
   ['Code', '```sh fichier.sh\ncommande\n```'],
   ['À retenir', ":::retenir\nL'essentiel.\n:::"],
   ['Attention', ':::attention\nLe piège.\n:::'],
@@ -189,8 +191,23 @@ function inserer(bloc){
 $('#blocs').addEventListener('click', e => {
   const b = e.target.closest('[data-b]'); if(!b) return;
   const bloc = BLOCS[+b.dataset.b][1];
-  if(bloc === null) $('#image').click(); else inserer(bloc);
+  if(bloc === null) $('#image').click();
+  else if(bloc === 'anim') window.ANIM_EDITEUR.ouvrir('', '', (src, l) => inserer(blocAnim(src, l)));
+  else if(bloc === 'modif') modifierAnim();
+  else inserer(bloc);
 });
+
+const blocAnim = (src, legende) => '```anim' + (legende ? ' ' + legende : '') + '\n' + src + '\n```';
+// l'animation sous le curseur ; s'il n'y en a qu'une dans le chapitre, celle-là
+function modifierAnim(){
+  const tous = [...texte.value.matchAll(/^```anim[ \t]*(.*)\n([\s\S]*?)\n```[ \t]*$/gm)], c = texte.selectionStart;
+  const m = tous.find(x => c >= x.index && c <= x.index + x[0].length) || (tous.length === 1 ? tous[0] : null);
+  if(!m) return alert(tous.length ? 'Cliquez d\'abord dans le texte de l\'animation à modifier.' : 'Ce chapitre n\'a pas encore d\'animation.');
+  const de = m.index, fin = de + m[0].length, chap = P.chapitres[cur];
+  window.ANIM_EDITEUR.ouvrir(m[2], m[1], (src, l) => {
+    chap.texte = texte.value = texte.value.slice(0, de) + blocAnim(src, l) + texte.value.slice(fin); change();
+  });
+}
 
 // ---------------------------------------------------------------- images : choisir, glisser, coller
 async function ajouterImages(fichiers){
@@ -282,7 +299,7 @@ $('#bOuvrir').onclick = async () => {
 // ---------------------------------------------------------------- enregistrer, télécharger
 async function moteur(){
   const f = {};
-  for(const n of [...A.MOTEUR, 'atelier.html', 'atelier.js', 'atelier-export.js', 'atelier-images.js', 'apercu.html']){
+  for(const n of [...A.MOTEUR, 'atelier.html', 'atelier.js', 'atelier-export.js', 'atelier-images.js', 'anim-editeur.js', 'apercu.html']){
     const r = await fetch(n, {cache: 'no-store'});
     if(!r.ok) throw new Error(n + ' introuvable');
     f[n] = new Uint8Array(await r.arrayBuffer());

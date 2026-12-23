@@ -38,7 +38,7 @@ async function ajouter(f){
   return chemin;
 }
 // chemins « img/… » cités dans les textes du projet
-const citees = textes => [...new Set(textes.flatMap(t => [...t.matchAll(/!\[[^\]]*\]\((img\/[^)\s]+)\)/g)].map(m => m[1])))];
+const citees = textes => [...new Set(textes.flatMap(t => [...t.matchAll(/(?:!\[[^\]]*\]\(|"src":")(img\/[^)\s"]+)/g)].map(m => m[1])))];
 
 window.IMAGES = {ajouter, lire, poser, citees};
 })();

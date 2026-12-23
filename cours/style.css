@@ -842,3 +842,14 @@ html.edit .ed-verrou{display:flex;flex-direction:column;gap:5px;border:1px solid
   .pas-n{display:block;font-weight:600;font-size:.85em}
   .pas-nav{display:none}
 }
+
+/* animations (```anim) */
+.anim .an-svg{display:block;height:auto;background:#fff;color:#14202a;border-radius:6px}   /* fond clair aussi en thème sombre : couleurs choisies à la main */
+.anim .an-el rect,.anim .an-el ellipse,.anim .an-el polygon,.anim .an-el line,.anim .an-el text{transition:fill .6s,stroke .6s}
+.anim .an-el{transition:opacity .6s}
+.an-papier{display:none}
+@media print{
+  .anim>.an-svg,.anim>.pas-nav{display:none}
+  .an-papier{display:block}
+  .an-papier>div{break-inside:avoid;margin-bottom:12px;font-weight:600;font-size:.85em}
+}

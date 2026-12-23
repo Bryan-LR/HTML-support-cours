@@ -15,9 +15,9 @@ if(APERCU) window.COURSE = APERCU.course;
 <script src="atelier-images.js"></script>
 <script>
 // images pas encore enregistrées : lues dans le navigateur
-document.addEventListener('cours:ready', () => document.querySelectorAll('img[src^="img/"]').forEach(async i => {
-  const b = await IMAGES.lire(i.getAttribute('src'));
-  if(b) i.src = URL.createObjectURL(b);
+document.addEventListener('cours:ready', () => document.querySelectorAll('img[src^="img/"], image[href^="img/"]').forEach(async i => {
+  const attr = i.tagName === 'img' || i.tagName === 'IMG' ? 'src' : 'href', b = await IMAGES.lire(i.getAttribute(attr));
+  if(b) i.setAttribute(attr, URL.createObjectURL(b));
 }));
 </script>
 </head>

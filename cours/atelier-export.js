@@ -97,7 +97,7 @@ function fichiers(p){
   return f;
 }
 
-const MOTEUR = ['guide.html', 'app.js', 'style.css', 'annotations.js', 'edition.js', 'classe.js', 'sw.js', 'manifest.webmanifest', 'icons/icon.svg'];
+const MOTEUR = ['guide.html', 'anim.js', 'app.js', 'style.css', 'annotations.js', 'edition.js', 'classe.js', 'sw.js', 'manifest.webmanifest', 'icons/icon.svg'];
 
 G.ATELIER = {slug, numeros, config, configJs, page, lirePage, fichiers, MOTEUR};
 })(typeof window === 'undefined' ? globalThis : window);

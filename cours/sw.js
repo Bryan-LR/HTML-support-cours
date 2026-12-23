@@ -11,7 +11,7 @@ const CACHE = 'atelier-cours-' + VERSION;
 importScripts('config.js');
 const FILES = [
   './', 'index.html', ...self.COURSE.chapters.map(c => c.file),
-  'config.js', 'style.css', 'app.js', 'annotations.js', 'edition.js', 'classe.js', 'manifest.webmanifest',
+  'config.js', 'style.css', 'app.js', 'anim.js', 'annotations.js', 'edition.js', 'classe.js', 'manifest.webmanifest',
   'icons/icon.svg',
 ];
 const FONTS = 'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap';

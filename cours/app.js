@@ -25,6 +25,7 @@ document.write(`
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14202a">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<script src="anim.js"><\/script>
 <script src="annotations.js"><\/script>
 <script src="edition.js"><\/script>
 <script src="classe.js" defer><\/script>`);
@@ -290,7 +291,7 @@ function markdown(src){
   const html = parse(null);
   const tpl = document.createElement('template');
   tpl.innerHTML = html;
-  tpl.content.querySelectorAll('.md-code').forEach(d => { const c = codes[+d.dataset.k]; d.replaceWith(makeCodeBlock(c.src, c.lang, c.file)); });
+  tpl.content.querySelectorAll('.md-code').forEach(d => { const c = codes[+d.dataset.k]; d.replaceWith(c.lang === 'anim' ? window.ANIM.lecteur(c.src, c.file) : makeCodeBlock(c.src, c.lang, c.file)); });
   const w = document.createTreeWalker(tpl.content, NodeFilter.SHOW_COMMENT), marks = [];
   while(w.nextNode()) marks.push(w.currentNode);
   marks.forEach(c => {                               // les repères deviennent data-ln sur l'élément suivant, puis disparaissent
