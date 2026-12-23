@@ -13,7 +13,8 @@ const BLOCS = [
   ['Nouvelle diapo', '---'],
   ['Liste', '- premier point\n- deuxième point'],
   ['Tableau', '| Colonne | Colonne |\n|---|---|\n| valeur | valeur |'],
-  ['Image', '![légende](img/image.png)'],
+  ['Image', null],
+  ['Étapes', ':::etapes\nPremière étape.\n===\nDeuxième étape.\n===\nTroisième étape.\n:::'],
   ['Code', '```sh fichier.sh\ncommande\n```'],
   ['À retenir', ":::retenir\nL'essentiel.\n:::"],
   ['Attention', ':::attention\nLe piège.\n:::'],
@@ -176,16 +177,47 @@ champs.forEach(f => f.addEventListener('input', () => {
 }));
 texte.addEventListener('input', () => { P.chapitres[cur].texte = texte.value; change(); });
 $('#blocs').innerHTML = BLOCS.map(([n], i) => `<button type="button" data-b="${i}">+ ${esc(n)}</button>`).join('');
-$('#blocs').addEventListener('click', e => {
-  const b = e.target.closest('[data-b]'); if(!b) return;
+function inserer(bloc){
   // un bloc s'insère toujours entre deux lignes, après celle du curseur
   const v = texte.value, fin = v.indexOf('\n', texte.selectionEnd), at = fin < 0 ? v.length : fin;
   const avant = v.slice(0, at).replace(/\n+$/, ''), apres = v.slice(at).replace(/^\n+/, '');
-  const bloc = BLOCS[+b.dataset.b][1], debut = avant ? avant + '\n\n' : '';
+  const debut = avant ? avant + '\n\n' : '';
   texte.value = debut + bloc + '\n' + (apres ? '\n' + apres : '');
   texte.focus(); texte.setSelectionRange(debut.length, debut.length + bloc.length);
   P.chapitres[cur].texte = texte.value; change();
+}
+$('#blocs').addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'); if(!b) return;
+  const bloc = BLOCS[+b.dataset.b][1];
+  if(bloc === null) $('#image').click(); else inserer(bloc);
 });
+
+// ---------------------------------------------------------------- images : choisir, glisser, coller
+async function ajouterImages(fichiers){
+  if(P.chapitres[cur].brut) return;
+  for(const f of fichiers){
+    try{
+      const nom = /^image\.\w+$/.test(f.name) ? '' : f.name.replace(/\.[^.]*$/, '');
+      const legende = prompt('Légende de l\'image :', nom);
+      if(legende === null) continue;
+      inserer(`![${legende.replace(/[\[\]]/g, '')}](${await window.IMAGES.ajouter(f)})`);
+    }catch(e){ alert(`Image « ${f.name} » non ajoutée : ${e.message}`); }
+  }
+}
+$('#image').onchange = e => { const f = [...e.target.files]; e.target.value = ''; ajouterImages(f); };
+texte.addEventListener('paste', e => { const f = [...e.clipboardData.files]; if(f.length){ e.preventDefault(); ajouterImages(f); } });
+texte.addEventListener('dragover', e => { if(e.dataTransfer.types.includes('Files')) e.preventDefault(); });
+texte.addEventListener('drop', e => { const f = [...e.dataTransfer.files]; if(f.length){ e.preventDefault(); ajouterImages(f); } });
+// images du projet, à joindre aux fichiers ; enLigne : reprendre aussi celles déjà publiées à côté de l'atelier
+async function images(enLigne){
+  const f = {};
+  for(const chemin of window.IMAGES.citees(P.chapitres.map(c => c.texte))){
+    let b = await window.IMAGES.lire(chemin);
+    if(!b && enLigne){ const r = await fetch(chemin); if(r.ok) b = await r.blob(); }
+    if(b) f[chemin] = new Uint8Array(await b.arrayBuffer());
+  }
+  return f;
+}
 
 // ---------------------------------------------------------------- réglages, nouveau cours
 async function sha256(s){
@@ -237,6 +269,12 @@ $('#bOuvrir').onclick = async () => {
       const x = A.lirePage(html);
       if(x){ c.texte = x.texte; c.verrou = x.verrou; c.brut = false; } else c.brut = true;
     }
+    try{                                  // images du dossier, pour l'aperçu
+      const dimg = await d.getDirectoryHandle('img'), types = {png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif', svg: 'image/svg+xml'};
+      for(const chemin of window.IMAGES.citees(p.chapitres.map(c => c.texte))){
+        try{ const f = await (await dimg.getFileHandle(chemin.slice(4))).getFile(); await window.IMAGES.poser(chemin, new Blob([f], {type: types[chemin.split('.').pop()]})); }catch(e){}
+      }
+    }catch(e){}
     dossier = d; empreintes = lus; prendre(p); etat(`Dossier « ${d.name} » ouvert.`);
   }catch(e){ if(e.name !== 'AbortError') alert('Ouverture impossible : ' + e.message); }
 };
@@ -244,7 +282,7 @@ $('#bOuvrir').onclick = async () => {
 // ---------------------------------------------------------------- enregistrer, télécharger
 async function moteur(){
   const f = {};
-  for(const n of [...A.MOTEUR, 'atelier.html', 'atelier.js', 'atelier-export.js', 'apercu.html']){
+  for(const n of [...A.MOTEUR, 'atelier.html', 'atelier.js', 'atelier-export.js', 'atelier-images.js', 'apercu.html']){
     const r = await fetch(n, {cache: 'no-store'});
     if(!r.ok) throw new Error(n + ' introuvable');
     f[n] = new Uint8Array(await r.arrayBuffer());
@@ -269,6 +307,7 @@ $('#bDossier').onclick = async () => {
     }
     if(modifies.length && !confirm(`Ces pages ont changé dans le dossier depuis son ouverture (ou existaient déjà) :\n${modifies.join('\n')}\n\nLes remplacer ? Sinon, annulez puis « Ouvrir un dossier » pour les reprendre.`)) return;
     if(location.protocol !== 'file:' && await lire(d, 'app.js') === null) Object.assign(out, await moteur());
+    Object.assign(out, await images(false));
     for(const [n, c] of Object.entries(out)){ await ecrire(d, n, c); if(typeof c === 'string') empreintes[n] = c; }
     dossier = d;
     etat(`Cours enregistré dans « ${d.name} ». Les pages des chapitres supprimés restent dans le dossier.`);
@@ -300,6 +339,7 @@ $('#bZip').onclick = async () => {
   try{
     const out = A.fichiers(P), complet = location.protocol !== 'file:';
     if(complet) Object.assign(out, await moteur());
+    Object.assign(out, await images(complet));
     const a = document.createElement('a');
     a.href = URL.createObjectURL(zip(out)); a.download = 'cours.zip';
     document.body.append(a); a.click(); a.remove();

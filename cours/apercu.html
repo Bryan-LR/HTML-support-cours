@@ -12,6 +12,14 @@ try{ APERCU = JSON.parse(localStorage.getItem('atelier.apercu')); }catch(e){}
 if(APERCU) window.COURSE = APERCU.course;
 </script>
 <script src="app.js"></script>
+<script src="atelier-images.js"></script>
+<script>
+// images pas encore enregistrées : lues dans le navigateur
+document.addEventListener('cours:ready', () => document.querySelectorAll('img[src^="img/"]').forEach(async i => {
+  const b = await IMAGES.lire(i.getAttribute('src'));
+  if(b) i.src = URL.createObjectURL(b);
+}));
+</script>
 </head>
 <body>
 <main class="doc">

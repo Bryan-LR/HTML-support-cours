@@ -183,6 +183,7 @@ document.addEventListener('click', e => {
    ??? Solution {libre} … ???              le même, libéré (case « Solution libérée » en mode édition)
    :::plus [titre] … :::                   « Théorie + » : complément, visible partout (lecture, diaporama, impression)
    :::fige … :::                           version figée d'une animation : imprimée seulement
+   :::etapes … === … :::                   étapes d'une animation, séparées par === : ◀ ▶ à l'écran, toutes imprimées
    ---                                     (ligne seule) nouvelle diapositive dans la même section
    ## Titre {continu} · --- {continu}       diapo en défilement continu (défaut : {bloc}, voir config.js « diapo »)
    Une ligne qui commence par < est du HTML, recopié tel quel. */
@@ -201,8 +202,12 @@ function markdown(src){
   const lines = dedent(src).split('\n'), codes = [];
   const LEAD = (src.match(/^\n+/) || [''])[0].length;      // lignes vides retirées par dedent : data-ln = ligne dans la source d'origine
   let i = 0, LIM = lines.length;                       // LIM : fin de la zone lue (passage en couleur sur plusieurs lignes)
-  const START = /^\s*(#{2,4}\s|```|:::|\?\?\?|\$\$|\||-{1,6}\s|\*\s|\d+\.\s|!\[|<|-{3,}\s*(\{\w+\}\s*)?$)/;
+  const START = /^\s*(===\s*$|#{2,4}\s|```|:::|\?\?\?|\$\$|\||-{1,6}\s|\*\s|\d+\.\s|!\[|<|-{3,}\s*(\{\w+\}\s*)?$)/;
   function box(type, title, body){
+    if(type === 'etapes'){                          // une étape visible à la fois (style.css) ; à l'impression, toutes
+      const pas = body.split('<hr class="et-sep">').filter(x => x.replace(/<!--[\s\S]*?-->/g, '').trim()), n = pas.length;
+      return `<div class="pas">${title ? `<div class="pas-titre">${inline(title)}</div>` : ''}${pas.map((x, k) => `<div class="pas-etape${k ? '' : ' on'}"><div class="pas-n">Étape ${k + 1} / ${n}</div>${x}</div>`).join('')}<div class="pas-nav"><button type="button" class="btn sm" data-pas="-1" aria-label="Étape précédente" disabled>◀</button><span aria-live="polite">1 / ${n}</span><button type="button" class="btn sm" data-pas="1" aria-label="Étape suivante"${n < 2 ? ' disabled' : ''}>▶</button></div></div>`;
+    }
     if(type === 'carte') return `<div class="card">${title ? `<h3>${inline(title)}</h3>` : ''}${body}</div>`;
     const DEF = {plus: 'Théorie +', fige: 'Version figée'};
     const lab = type === 'info' ? (title || 'Info') : (C.labels[type] || DEF[type] || type) + (title ? ' · ' + title : '');
@@ -215,6 +220,7 @@ function markdown(src){
       if(end && end.test(t)){ i++; return out; }
       if(!t){ i++; continue; }
       out += `<!--L${i + LEAD}-->`;                  // repère : l'élément qui suit vient de cette ligne (mode édition)
+      if(t === '==='){ out += '<hr class="et-sep">'; i++; continue; }
       if((m = t.match(/^\((rouge|bleu|vert|orange|gris)\/(.*)$/)) && !m[2].includes(`/${m[1]})`)){   // (rouge/ … plusieurs lignes … /rouge)
         const fin = `/${m[1]})`; let j = i + 1;
         while(j < LIM && !lines[j].includes(fin)) j++;
@@ -297,6 +303,16 @@ function markdown(src){
   return tpl.content;
 }
 
+// étapes (:::etapes) : boutons ◀ ▶
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('button[data-pas]'); if(!b) return;
+  const bloc = b.closest('.pas'), pas = [...bloc.querySelectorAll(':scope > .pas-etape')];
+  const k = Math.max(0, Math.min(pas.length - 1, pas.findIndex(x => x.classList.contains('on')) + +b.dataset.pas));
+  pas.forEach((x, i) => x.classList.toggle('on', i === k));
+  const [avant, apres] = bloc.querySelectorAll(':scope > .pas-nav button');
+  avant.disabled = !k; apres.disabled = k === pas.length - 1;
+  bloc.querySelector(':scope > .pas-nav span').textContent = `${k + 1} / ${pas.length}`;
+});
 // cartes consécutives → grille
 function groupCards(doc){
   doc.querySelectorAll('.card').forEach(c => {

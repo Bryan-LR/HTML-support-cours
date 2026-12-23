@@ -35,7 +35,7 @@
       "annexe": false,
       "verrou": "",
       "brut": false,
-      "texte": "## L’idée\n\nUne idée par section.\n\n:::terrain\nRelier la notion à une situation réelle.\n:::\n\n:::plus Pour aller plus loin\nLe complément.\n:::"
+      "texte": "## L’idée\n\nUne idée par section.\n\n:::terrain\nRelier la notion à une situation réelle.\n:::\n\n:::plus Pour aller plus loin\nLe complément.\n:::\n\n## Une animation par étapes\n\n:::etapes Le trajet d'un fichier\nLe bureau **envoie** le fichier.\n===\nLe service le **contrôle**.\n===\nLe canton le **reçoit**.\n:::"
     },
     {
       "fichier": "exercices.html",

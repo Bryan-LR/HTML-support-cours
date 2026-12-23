@@ -134,6 +134,7 @@ const SNIPS = [
   {l: '---', t: 'Nouvelle diapositive dans la même section', s: '\n---\n'},
   {l: '{continu}', t: 'Diapo en défilement continu : à mettre au bout d\'un titre ## ou d\'une ligne ---', s: ' {continu}'},
   {l: 'Théorie +', t: 'Complément : lecture et impression, caché en diaporama', s: '\n:::plus Titre du complément\nLe texte du complément.\n:::\n'},
+  {l: 'Étapes', t: 'Étapes d\'une animation, séparées par === : une à la fois à l\'écran, toutes à l\'impression', s: '\n:::etapes\nPremière étape.\n===\nDeuxième étape.\n:::\n'},
   {l: 'Version figée', t: 'Ce que montre une animation, pour l\'impression', s: '\n:::fige\n**Titre.** Ce que montre l\'animation, en tableau ou en liste.\n:::\n'},
   {l: 'Sous-puce', t: 'Sous-puce sous la puce précédente (--- pour un niveau de plus)', s: '\n-- '},
   {l: 'Rouge', t: 'Texte en couleur : sélectionner le texte (même plusieurs lignes) puis cliquer ; rouge, bleu, vert, orange, gris', w: 'rouge'},

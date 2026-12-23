@@ -58,6 +58,7 @@ dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
   <button id="bZip">Télécharger (ZIP)</button>
   <button id="bDossier" class="p">Enregistrer dans le dossier</button>
   <input type="file" id="fichier" accept=".json" hidden>
+  <input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" multiple hidden>
 </header>
 <main>
   <section id="arbre" aria-label="Structure du cours"></section>
@@ -72,7 +73,7 @@ dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       <label>Type<select data-c="annexe"><option value="">chapitre numéroté</option><option value="1">annexe (A, B…)</option></select></label>
     </div></details>
     <div id="blocs" aria-label="Ajouter un bloc"></div>
-    <textarea id="texte" aria-label="Texte du chapitre (Markdown)" spellcheck="true"></textarea>
+    <textarea id="texte" aria-label="Texte du chapitre (Markdown)" placeholder="Écrivez ici. Glissez ou collez une image pour l'ajouter." spellcheck="true"></textarea>
     <p id="brut" hidden>Cette page contient des éléments écrits à la main. L'atelier la laisse telle quelle ; modifiez-la avec un éditeur de texte ou le mode édition du cours.</p>
   </section>
   <section aria-label="Aperçu"><iframe id="vue" title="Aperçu du chapitre"></iframe></section>
@@ -91,6 +92,7 @@ dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 </form></dialog>
 
 <script src="atelier-export.js"></script>
+<script src="atelier-images.js"></script>
 <script src="atelier.js"></script>
 </body>
 </html>

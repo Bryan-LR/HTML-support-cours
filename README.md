@@ -25,6 +25,11 @@ Puis ouvrir <http://localhost:8000/atelier.html>. Le cours d'exemple est à <htt
 
 Pour reprendre un cours, en particulier après des corrections faites sur le site : **Ouvrir un dossier**. Le texte des pages l'emporte alors sur `projet.json`.
 
+## Images et animations
+
+- **Images** : bouton « + Image », glisser-déposer ou coller dans le texte.
+- **Étapes** : bloc `:::etapes`, étapes séparées par `===`.
+
 ## Le cours produit
 
 Menu, numérotation, diaporama, impression en PDF, annotations personnelles, commandes de classe (touche `C`), usage hors ligne. Syntaxe : `cours/guide.html`.
@@ -43,6 +48,6 @@ node tests/check.mjs
 ## Limites de cette première version
 
 - Les annotations sont rattachées au contenu des blocs, pas encore à un identifiant fixe.
-- Pas d'ajout d'images depuis l'atelier : les copier dans `cours/img/`.
+- Les images ajoutées restent dans le navigateur jusqu'à l'enregistrement ou au ZIP ; « Importer projet.json » ne les apporte pas.
 - Une page retouchée à la main avec du HTML hors du texte n'est plus modifiable dans l'atelier (elle est laissée telle quelle).
 - Supprimer un chapitre ne supprime pas son fichier dans le dossier.

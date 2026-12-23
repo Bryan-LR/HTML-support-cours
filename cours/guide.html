@@ -45,6 +45,24 @@ La solution.
 
 Une solution est cachée aux étudiants tant qu'elle n'est pas libérée (`??? Solution {libre}`).
 
+## Images
+
+Dans l'atelier : bouton « + Image », ou glisser un fichier (ou coller une capture d'écran) dans le texte. Formats : PNG, JPEG, WebP, GIF, SVG. Les images sont rangées dans `img/` à l'enregistrement.
+
+## Étapes (animation)
+
+Chaque étape est séparée par une ligne `===`. À l'écran, les boutons ◀ ▶ avancent ; à l'impression, toutes les étapes sont affichées. Une étape peut contenir une image, du texte ou un tableau.
+
+```md exemple
+:::etapes Le trajet d'un fichier
+Le bureau **envoie** le fichier.
+===
+Le service le **contrôle**.
+===
+Le canton le **reçoit**.
+:::
+```
+
 ## Jeton GitHub
 
 Pour « Publier sur GitHub » depuis le mode édition : indiquer le dépôt dans les réglages de l'atelier, puis créer sur GitHub un jeton *fine-grained* limité à ce dépôt, avec « Contents : Read and write ». Le jeton reste dans le navigateur.

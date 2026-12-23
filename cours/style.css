@@ -829,3 +829,16 @@ html.edit .ed-verrou{display:flex;flex-direction:column;gap:5px;border:1px solid
 @keyframes classe-pluie{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion:reduce){ .classe i{display:none} .classe p.classe-tasse{animation:none} }
 @media print{ .classe,.classe-chrono{display:none!important} }
+
+/* étapes (:::etapes) */
+.pas{margin:1.2em 0;border:1px solid var(--rule);border-radius:8px;padding:12px 16px}
+.pas-titre{font-weight:600}
+.pas-etape:not(.on){display:none}
+.pas-n{display:none}
+.pas-nav{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:8px}
+@media print{
+  .pas-etape:not(.on){display:block}
+  .pas-etape{break-inside:avoid;margin-bottom:12px}
+  .pas-n{display:block;font-weight:600;font-size:.85em}
+  .pas-nav{display:none}
+}
