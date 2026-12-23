@@ -1,0 +1,69 @@
+{
+  "titre": "Mon cours",
+  "sousTitre": "Exemple",
+  "auteur": "",
+  "accent": "#2b5c8a",
+  "version": "0.1.0",
+  "date": "23.12.2026",
+  "admin": "f4d65b2483b34a8d50bcf2c9e053077c4dc7c00b65008ce1988ce4eca45741c8",
+  "depot": "",
+  "branche": "main",
+  "chapitres": [
+    {
+      "fichier": "bienvenue.html",
+      "titre": "Bienvenue",
+      "partie": "",
+      "chapeau": "",
+      "question": "",
+      "prerequis": "",
+      "activite": "",
+      "diapo": "",
+      "annexe": false,
+      "verrou": "",
+      "brut": false,
+      "texte": "## Bienvenue\n\nCe cours d’exemple montre ce que sait faire le support. Modifiez-le dans l’atelier (`atelier.html`).\n\n:::retenir\nUne section par idée : elle devient aussi une diapositive.\n:::"
+    },
+    {
+      "fichier": "premier-chapitre.html",
+      "titre": "Premier chapitre",
+      "partie": "Introduction",
+      "chapeau": "Un chapitre de théorie avec ses encadrés.",
+      "question": "À quoi sert ce chapitre ?",
+      "prerequis": "",
+      "activite": "",
+      "diapo": "",
+      "annexe": false,
+      "verrou": "",
+      "brut": false,
+      "texte": "## L’idée\n\nUne idée par section.\n\n:::terrain\nRelier la notion à une situation réelle.\n:::\n\n:::plus Pour aller plus loin\nLe complément.\n:::"
+    },
+    {
+      "fichier": "exercices.html",
+      "titre": "Exercices",
+      "partie": "Pratiquer",
+      "chapeau": "",
+      "question": "",
+      "prerequis": "",
+      "activite": "",
+      "diapo": "continu",
+      "annexe": false,
+      "verrou": "",
+      "brut": false,
+      "texte": "## Exercice 1\n\n:::exo 5 min\nCitez une situation où cette notion sert.\n\n??? Solution {libre}\nPlusieurs réponses sont possibles.\n???\n:::\n\n:::ticket\n1. Que fait la ligne `---` ? | Rien | **Une nouvelle diapositive** | Un nouveau chapitre // Elle coupe une section trop longue.\n:::"
+    },
+    {
+      "fichier": "aide-memoire.html",
+      "titre": "Aide-mémoire",
+      "partie": "Pratiquer",
+      "chapeau": "",
+      "question": "",
+      "prerequis": "",
+      "activite": "",
+      "diapo": "continu",
+      "annexe": true,
+      "verrou": "",
+      "brut": false,
+      "texte": ":::carte Encadrés\nretenir, attention, terrain, exo, plus.\n:::\n\n:::carte Diaporama\nTouche ++D++.\n:::"
+    }
+  ]
+}

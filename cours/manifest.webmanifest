@@ -1,0 +1,9 @@
+{
+  "name": "Mon cours",
+  "short_name": "Cours",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#14202a",
+  "icons": [{"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

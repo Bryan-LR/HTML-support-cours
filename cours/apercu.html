@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Aperçu de l'atelier : le vrai moteur, avec le chapitre en cours d'édition (lu dans localStorage). -->
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aperçu</title>
+<script src="config.js"></script>
+<script>
+var APERCU = null;
+try{ APERCU = JSON.parse(localStorage.getItem('atelier.apercu')); }catch(e){}
+if(APERCU) window.COURSE = APERCU.course;
+</script>
+<script src="app.js"></script>
+</head>
+<body>
+<main class="doc">
+<script>
+if(APERCU) document.write('<script type="text/markdown">\n' + APERCU.texte.replace(/<\/script/gi, '<\\/script') + '\n<\/script>');
+</script>
+</main>
+<script>
+// les autres pages n'existent peut-être pas encore : les liens du menu sont inactifs dans l'aperçu
+addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if(a && !/^(#|https?:)/.test(a.getAttribute('href'))) e.preventDefault();
+}, true);
+</script>
+</body>
+</html>

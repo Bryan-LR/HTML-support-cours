@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Guide de rédaction</title>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</head>
+<body>
+<main class="doc">
+
+<script type="text/markdown">
+## Écrire un chapitre
+
+Le texte s'écrit en Markdown, dans l'atelier (`atelier.html`) ou dans le mode édition du cours.
+
+| À écrire | Résultat |
+|---|---|
+| `## Titre` | une section, qui commence une diapositive |
+| `### Titre` | une sous-section |
+| `**gras**` · `*italique*` · `++Ctrl++` | gras, italique, touche |
+| `- puce` puis `-- sous-puce` | liste |
+| `---` seul sur sa ligne | nouvelle diapositive |
+| `## Titre {continu}` | diapositive qui défile |
+
+## Encadrés
+
+Les noms : `retenir`, `attention`, `terrain` (« Dans la pratique »), `exo`, `plus` (Théorie +), `fige` (imprimé seulement), `info`, `carte`, `ticket` (quiz).
+
+```md exemple
+:::exo 10 min
+La consigne.
+
+??? Solution
+La solution.
+???
+:::
+
+:::ticket
+1. La question ? | Une réponse | **La bonne** | Une autre // Explication.
+:::
+```
+
+Une solution est cachée aux étudiants tant qu'elle n'est pas libérée (`??? Solution {libre}`).
+
+## Jeton GitHub
+
+Pour « Publier sur GitHub » depuis le mode édition : indiquer le dépôt dans les réglages de l'atelier, puis créer sur GitHub un jeton *fine-grained* limité à ce dépôt, avec « Contents : Read and write ». Le jeton reste dans le navigateur.
+
+## Mode édition
+
+En bas du menu, taper le mot de passe dans la console. Le mot de passe du cours d'exemple est `atelier` : changez-le dans les réglages de l'atelier. Ce n'est pas une protection, le site est public.
+</script>
+
+</main>
+</body>
+</html>
