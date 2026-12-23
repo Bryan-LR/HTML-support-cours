@@ -2,7 +2,14 @@
 
 Un support de cours en pages statiques, et un atelier dans le navigateur pour le construire : parties, chapitres, mises en page, blocs, aperçu réel.
 
-## Démarrer
+## Ouvrir en ligne
+
+- **[Atelier de cours](https://bryan-lr.github.io/HTML-support-cours/atelier.html)** : construire un cours, sans rien installer
+- **[Cours d'exemple](https://bryan-lr.github.io/HTML-support-cours/)** : voir le résultat
+
+Les modifications faites dans l'atelier en ligne restent dans votre navigateur. Pour les publier : **Télécharger (ZIP)** ou **Enregistrer dans le dossier**, puis pousser le dossier `cours` sur `main`.
+
+## Travailler en local
 
 Depuis la racine du dépôt :
 
