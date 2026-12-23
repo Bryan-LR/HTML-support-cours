@@ -29,7 +29,7 @@ Pour reprendre un cours, en particulier après des corrections faites sur le sit
 
 - **Images** : bouton « + Image », glisser-déposer ou coller dans le texte.
 - **Étapes** : bloc `:::etapes`, étapes séparées par `===`.
-- **Animations** : bouton « + Animation » (formes, flèches, textes, images ; position, couleur et visibilité par étape).
+- **Animations** : bouton « + Animation » (formes, flèches, textes, images ; position, couleur et visibilité par étape ; effets en continu et défilement en boucle).
 
 ## Le cours produit
 

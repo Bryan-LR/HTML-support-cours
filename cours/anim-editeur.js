@@ -43,15 +43,19 @@ function dessiner(){
 }
 function proprietes(){
   const i = item();
-  panneau.querySelectorAll('input, textarea, button').forEach(x => x.disabled = !i);
+  panneau.querySelectorAll('input, textarea, select, button').forEach(x => x.disabled = !i);
   q('[name=txt]').value = i ? i.e[k].txt : '';
   q('[name=c]').value = i ? i.e[k].c : '#2b5c8a';
   q('[name=fs]').value = i ? i.e[k].fs : 22;
   q('[name=v]').checked = !!i && !!i.e[k].v;
+  q('[name=fx]').innerHTML = '<option value="">aucun</option>' + (i ? A.effetsDe(i.t).map(f => `<option value="${f}">${A.EFFETS[f]}</option>`).join('') : '');
+  q('[name=fx]').value = i ? i.fx || '' : '';
+  q('[name=fxt]').value = i ? i.fxt || '' : '';
+  q('[name=fxt]').closest('label').hidden = !i || i.fx !== 'flux';
 }
 function etapes(){
   barre.innerHTML = Array.from({length: a.n}, (_, j) => `<button type="button" data-etape="${j}"${j === k ? ' class="p" aria-current="step"' : ''}>${j + 1}</button>`).join('') +
-    `<button type="button" data-a="plus">+ Étape</button><button type="button" data-a="moins"${a.n < 2 ? ' disabled' : ''}>Retirer l'étape</button><button type="button" data-a="jouer"${a.n < 2 ? ' disabled' : ''}>▶ Aperçu</button>`;
+    `<button type="button" data-a="plus">+ Étape</button><button type="button" data-a="moins"${a.n < 2 ? ' disabled' : ''}>Retirer l'étape</button><button type="button" data-a="jouer">▶ Aperçu</button><label><input type="checkbox" name="auto"${a.auto ? ' checked' : ''}${a.n < 2 ? ' disabled' : ''}> Défiler en boucle</label>`;
 }
 function tout(){ dessiner(); proprietes(); etapes(); }
 function arreter(){ clearInterval(joue); joue = 0; }
@@ -71,10 +75,10 @@ function action(nom){
   else if(nom === 'moins'){ if(a.n < 2) return; memoire(); a.items.forEach(x => x.e.splice(k, 1)); a.n--; k = Math.min(k, a.n - 1); }
   else if(nom === 'jouer'){
     arreter(); choisi = null; k = 0; tout();
-    const lecteur = A.lecteur(propre(), '');
+    const lecteur = A.lecteur(propre(), '', {auto: false});
     zone.replaceChildren(lecteur);
     const suivant = lecteur.querySelectorAll('.pas-nav button')[1];
-    joue = setInterval(() => { if(suivant.disabled){ arreter(); tout(); } else suivant.click(); }, 1300);
+    joue = setInterval(() => { if(a.n > 1 && suivant.disabled){ arreter(); tout(); } else suivant.click(); }, 1300);
     return;
   }
   else if(!i) return;
@@ -102,9 +106,12 @@ q('[type=file]').onchange = async e => {
 panneau.addEventListener('focusin', () => { if(item()) memoire(); });
 panneau.addEventListener('input', e => {
   const i = item(), n = e.target.name; if(!i || !n) return;
+  if(n === 'fx' || n === 'fxt'){ i[n] = e.target.value; q('[name=fxt]').closest('label').hidden = i.fx !== 'flux'; dessiner(); return; }
   regler(i, n, n === 'v' ? (e.target.checked ? 1 : 0) : n === 'fs' ? Math.max(8, Math.min(96, +e.target.value || 22)) : e.target.value);
   dessiner();
 });
+
+barre.addEventListener('change', e => { if(e.target.name === 'auto'){ memoire(); a.auto = e.target.checked ? 1 : 0; } });
 
 // souris / doigt : déplacer un élément, ou tirer une poignée
 zone.addEventListener('pointerdown', e => {

@@ -853,3 +853,20 @@ html.edit .ed-verrou{display:flex;flex-direction:column;gap:5px;border:1px solid
   .an-papier{display:block}
   .an-papier>div{break-inside:avoid;margin-bottom:12px;font-weight:600;font-size:.85em}
 }
+
+/* effets en continu des animations */
+.an-in{transform-box:fill-box;transform-origin:center}
+.fx-pulse{animation:an-pulse 1.4s ease-in-out infinite}
+.fx-clignote{animation:an-clignote 1s steps(2,jump-none) infinite}
+.fx-flotte{animation:an-flotte 3s ease-in-out infinite}
+.fx-tourne{animation:an-tourne 4s linear infinite}
+.an-pq{transform:translate(calc(var(--dx)*var(--f)),calc(var(--dy)*var(--f)));animation:an-flux 2.4s linear infinite}
+.an-pq text{font:600 13px var(--f-mono)}
+@keyframes an-pulse{50%{transform:scale(1.1)}}
+@keyframes an-clignote{50%{opacity:.25}}
+@keyframes an-flotte{50%{transform:translateY(-10px)}}
+@keyframes an-tourne{to{transform:rotate(360deg)}}
+@keyframes an-flux{from{transform:translate(0,0)}to{transform:translate(var(--dx),var(--dy))}}
+.an-pause .an-in,.an-pause .an-pq{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.an-in,.an-pq{animation:none!important}}
+@media print{.an-in,.an-pq{animation:none!important}}

@@ -62,7 +62,9 @@ dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
 .an-poignee{fill:#fff;stroke:#d0342c;stroke-width:3;cursor:crosshair}
 .an-props{width:210px;flex:none;border-left:1px solid var(--rule);padding:10px;overflow:auto;display:flex;flex-direction:column;gap:8px}
 .an-props input[type=color]{height:34px;padding:2px}
-.an-props input[type=checkbox]{width:auto;margin-right:6px}
+.an-props input[type=checkbox],.an-etapes input{width:auto;margin-right:6px}
+.an-etapes label{display:inline;margin-left:8px}
+.an-zone>svg *{animation:none!important}
 @media (max-width:1000px){body{height:auto}main{display:block}section{border-bottom:1px solid var(--rule)}#texte{min-height:50vh}iframe{height:70vh}}
 </style>
 </head>
@@ -124,6 +126,8 @@ dialog .pied{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
       <label>Couleur<input name="c" type="color"></label>
       <label>Taille du texte<input name="fs" type="number" min="8" max="96"></label>
       <label><input name="v" type="checkbox">Visible à cette étape</label>
+      <label>Effet en continu<select name="fx"></select></label>
+      <label hidden>Texte des paquets<input name="fxt" maxlength="10" placeholder="XTF"></label>
       <button type="button" data-a="dupliquer">Dupliquer</button>
       <button type="button" data-a="devant">Mettre devant</button>
       <button type="button" data-a="derriere">Mettre derrière</button>
