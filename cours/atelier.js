@@ -9,7 +9,7 @@ const champs = [...document.querySelectorAll('[data-c]')];
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
 const BLOCS = [
-  ['Section', '## Titre de la section\n\nLe texte.'],
+  ['Titre ##', '## Titre\n\nLe texte.'],
   ['Nouvelle diapo', '---'],
   ['Liste', '- premier point\n- deuxième point'],
   ['Tableau', '| Colonne | Colonne |\n|---|---|\n| valeur | valeur |'],
@@ -76,15 +76,16 @@ function dessinerArbre(){
   P.chapitres.forEach((c, i) => {
     if(c.partie !== partie){
       partie = c.partie;
-      if(partie) h += `<div class="partie"><input value="${esc(partie)}" data-partie="${i}" aria-label="Nom de la partie"></div>`;
+      if(partie) h += `<div class="partie" data-debut="${i}"><input value="${esc(partie)}" data-partie="${i}" aria-label="Nom de la section">
+        <button data-a="s-haut" title="Monter la section">↑</button><button data-a="s-bas" title="Descendre la section">↓</button><button data-a="s-apres" title="Ajouter une section après celle-ci">+</button></div>`;
       else if(i) h += '<div class="partie"></div>';
     }
     const fixe = c.fichier === 'bienvenue.html';
-    h += `<div class="ch${i === cur ? ' on' : ''}" data-i="${i}" ${fixe ? '' : 'draggable="true"'} tabindex="0"><i>${nums[i]}</i><span>${esc(c.titre || 'Sans titre')}</span>${fixe ? '' :
+    h += `<div class="ch${i === cur ? ' on' : ''}" data-i="${i}" ${fixe ? '' : 'draggable="true"'} tabindex="0"><i>${nums[i]}</i><span>${esc(c.titre || 'Sans titre')}</span>${fixe ? '<button data-a="s-apres" title="Ajouter une section juste après Bienvenue">+</button>' :
       '<button data-a="haut" title="Monter">↑</button><button data-a="bas" title="Descendre">↓</button><button data-a="oter" title="Supprimer">×</button>'}</div>`;
   });
   h += `<div class="ajout"><select id="modele" aria-label="Mise en page du nouveau chapitre">${Object.keys(MODELES).map(m => `<option>${m}</option>`).join('')}</select>
-    <button data-a="chapitre">+ Chapitre</button><button data-a="partie">+ Partie</button></div>`;
+    <button data-a="chapitre">+ Chapitre</button><button data-a="partie">+ Section</button></div>`;
   arbre.innerHTML = h;
 }
 function montrer(i){
@@ -104,12 +105,32 @@ function deplacer(de, vers){
   c.partie = voisin; P.chapitres.splice(vers, 0, c);
   cur = vers; garder(); montrer(cur);
 }
-function ajouter(partie){
+// sections : suites de chapitres de même nom ; Bienvenue reste en tête
+function sections(){
+  const g = [];
+  P.chapitres.slice(1).forEach(c => { const d = g[g.length - 1]; if(d && d[0].partie === c.partie) d.push(c); else g.push([c]); });
+  return g;
+}
+const finSection = i => { let k = i + 1; if(i > 0) while(k < P.chapitres.length && P.chapitres[k].partie === P.chapitres[i].partie) k++; return k; };
+function deplacerSection(i, sens){
+  const g = sections(), courant = P.chapitres[cur], k = g.findIndex(s => s.includes(P.chapitres[i]));
+  if(k < 0 || !g[k + sens]) return;
+  [g[k], g[k + sens]] = [g[k + sens], g[k]];
+  P.chapitres = [P.chapitres[0], ...g.flat()];
+  garder(); montrer(P.chapitres.indexOf(courant));
+}
+function nouvelleSection(at){
+  const nom = (prompt('Nom de la nouvelle section :') || '').trim();
+  if(!nom) return;
+  if(P.chapitres.some(c => c.partie === nom)) return alert('Une section porte déjà ce nom.');
+  ajouter(nom, at);
+}
+function ajouter(partie, position){
   const m = $('#modele').value, pris = P.chapitres.map(c => c.fichier);
   const titre = prompt('Titre du nouveau chapitre :', m === 'Page vide' ? '' : m);
   if(!titre) return;
-  // après le dernier chapitre de la partie courante ; une nouvelle partie va à la fin
-  let at = P.chapitres.length;
+  // après le dernier chapitre de la section courante ; une nouvelle section va à la position demandée
+  let at = position === undefined ? P.chapitres.length : position;
   if(partie === undefined){
     partie = P.chapitres[cur].partie || (P.chapitres[cur + 1] || {}).partie || '';
     const dernier = P.chapitres.map(c => c.partie).lastIndexOf(partie);
@@ -122,13 +143,17 @@ function ajouter(partie){
 arbre.addEventListener('click', e => {
   const a = e.target.closest('[data-a]'), ligne = e.target.closest('.ch'), i = ligne ? +ligne.dataset.i : -1;
   if(a){
-    if(a.dataset.a === 'haut') deplacer(i, i - 1);
+    const tete = a.closest('[data-debut]'), s = tete ? +tete.dataset.debut : i;
+    if(a.dataset.a === 's-haut') deplacerSection(s, -1);
+    else if(a.dataset.a === 's-bas') deplacerSection(s, 1);
+    else if(a.dataset.a === 's-apres') nouvelleSection(finSection(s));
+    else if(a.dataset.a === 'haut') deplacer(i, i - 1);
     else if(a.dataset.a === 'bas') deplacer(i, i + 1);
     else if(a.dataset.a === 'oter'){
       if(confirm(`Supprimer « ${P.chapitres[i].titre} » ? Son texte est retiré du projet.`)){ P.chapitres.splice(i, 1); garder(); montrer(cur >= i ? cur - 1 : cur); }
     }
     else if(a.dataset.a === 'chapitre') ajouter();
-    else if(a.dataset.a === 'partie'){ const n = prompt('Nom de la nouvelle partie (elle commence par un chapitre) :'); if(n) ajouter(n); }
+    else if(a.dataset.a === 'partie') nouvelleSection(P.chapitres.length);
   } else if(ligne) montrer(i);
 });
 arbre.addEventListener('keydown', e => { const l = e.target.closest('.ch'); if(l && e.target === l && e.key === 'Enter') montrer(+l.dataset.i); });

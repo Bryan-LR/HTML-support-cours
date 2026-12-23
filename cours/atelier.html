@@ -21,7 +21,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:270px minmax(320px,1
 section{min-height:0;min-width:0;display:flex;flex-direction:column;border-right:1px solid var(--rule)}
 #arbre{overflow:auto;padding:8px;background:var(--sheet)}
 .partie{margin:12px 0 4px;display:flex;gap:4px;align-items:center}
-.partie input{font-weight:600;background:transparent;border-color:transparent}
+.partie input{font-weight:600;background:transparent;border-color:transparent;flex:1;min-width:0}
+.partie button{padding:0 6px;font-size:12px}
 .ch{display:flex;gap:6px;align-items:center;padding:4px 6px;border:1px solid transparent;border-radius:6px;cursor:pointer}
 .ch.on{background:#fff;border-color:var(--acc)}
 .ch.sur{border-top:2px solid var(--acc)}

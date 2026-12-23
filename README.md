@@ -12,7 +12,7 @@ python3 -m http.server 8000 --directory cours
 
 Puis ouvrir <http://localhost:8000/atelier.html>. Le cours d'exemple est à <http://localhost:8000/>.
 
-1. Modifier la structure à gauche, le texte au centre ; l'aperçu à droite suit.
+1. Modifier la structure à gauche (**+** sur une section en insère une juste après, **↑ ↓** la déplacent), le texte au centre ; l'aperçu à droite suit.
 2. **Enregistrer dans le dossier** (Edge, Chrome) : choisir le dossier `cours`. Ailleurs : **Télécharger (ZIP)**.
 3. Publier le dossier `cours` sur n'importe quel hébergement de fichiers statiques.
 
